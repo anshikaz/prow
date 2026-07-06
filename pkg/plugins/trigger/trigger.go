@@ -277,7 +277,7 @@ func TrustedUser(ghc trustedUserClient, onlyOrgMembers bool, trustedApps []strin
 	// Determine if user is on trusted_apps list.
 	// This allows automatic tests execution for GitHub automations that cannot be added as collaborators.
 	for _, trustedApp := range trustedApps {
-		if tUser := strings.TrimSuffix(user, "[bot]"); tUser == trustedApp {
+		if strings.HasSuffix(user, "[bot]") && strings.TrimSuffix(user, "[bot]") == trustedApp {
 			return okResponse, nil
 		}
 	}
